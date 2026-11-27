@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+html,body{margin:0;background:#2B0406;color:#FFF2DA;font-family:'Barlow',sans-serif;}
+a{color:#FFC425;text-decoration:none}
+a:hover{color:#FFD86B}
+a:focus-visible{outline:2px solid #FFC425;outline-offset:3px}
+::selection{background:#FFC425;color:#4A080C}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="position:relative;height:700vh;background:radial-gradient(90% 70% at 60% 45%, #9A1016 0%, #5E0A0E 45%, #2B0406 100%);">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden;">
+
+    <header style="position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px {{ padX }};">
+      <div style="display:flex;align-items:center;gap:32px;">
+        <a href="#" style="display:flex;align-items:center;gap:10px;color:#FFF2DA;">
+          <img src="assets/logo-cachinhos.png" alt="Cachinhos Dourados Distribuidora" style="width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #FFC425;display:block;">
+          <span style="display:{{ brandDisplay }};flex-direction:column;line-height:1;">
+            <span style="font-family:'Anton',sans-serif;font-size:17px;letter-spacing:0.03em;white-space:nowrap;">CACHINHOS DOURADOS</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.32em;color:#FFC425;">DISTRIBUIDORA</span>
+          </span>
+        </a>
+        <nav style="display:{{ navDisplay }};gap:24px;font-size:13px;font-weight:600;letter-spacing:0.12em;">
+          <a href="#" style="color:#FFF2DA;" style-hover="color:#FFC425;">PRODUTOS</a>
+          <a href="#" style="color:#FFF2DA;" style-hover="color:#FFC425;">ENTREGA</a>
+          <a href="#" style="color:#FFF2DA;" style-hover="color:#FFC425;">PARCEIROS</a>
+          <a href="#" style="color:#FFF2DA;" style-hover="color:#FFC425;">CONTATO</a>
+        </nav>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a href="https://linktr.ee/distribuidoracachinhos" style="display:{{ deskDisplay }};align-items:center;padding:10px 16px;border:1.5px solid rgba(255,242,218,0.5);border-radius:10px;color:#FFF2DA;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="border-color:#FFF2DA;background:rgba(255,242,218,0.08);">Ver catálogo</a>
+        <a href="#" style="display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:10px 16px;border-radius:10px;background:#FFC425;color:#4A080C;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="background:#FFD86B;color:#4A080C;" style-active="background:#F2A100;">Fazer pedido</a>
+      </div>
+    </header>
+
+    <div style="position:absolute;left:{{ padX }};bottom:24px;z-index:1;font-family:'Anton',sans-serif;font-size:clamp(80px,17vw,300px);line-height:0.8;letter-spacing:-0.01em;color:#7A0D12;opacity:{{ bgWordOpacity }};transition:opacity .6s;pointer-events:none;">
+      <div style="display:flex;overflow:hidden;">
+        <sc-for list="{{ bgChars }}" as="ch" hint-placeholder-count="8">
+          <span style="display:inline-block;transform:{{ ch.t }};transition:transform .9s cubic-bezier(.2,.8,.2,1) {{ ch.d }};">{{ ch.c }}</span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:{{ padX }};right:{{ padX }};top:{{ textTop }};z-index:3;">
+      <sc-for list="{{ stages }}" as="st" hint-placeholder-count="1">
+        <div style="position:absolute;top:0;left:{{ st.left }};right:{{ st.right }};display:flex;flex-direction:column;align-items:{{ st.align }};text-align:{{ st.ta }};pointer-events:{{ st.pe }};visibility:{{ st.vis }};transition:visibility 0s linear {{ st.visDelay }};">
+          <sc-for list="{{ st.lines }}" as="ln">
+            <div style="display:flex;overflow:hidden;padding:0.14em 0.04em 0.02em;margin-top:-0.16em;font-family:'Anton',sans-serif;font-size:{{ st.size }};line-height:0.98;letter-spacing:0.005em;color:{{ ln.color }};text-shadow:0 4px 24px rgba(30,0,2,0.45);">
+              <sc-for list="{{ ln.chars }}" as="ch">
+                <span style="display:inline-block;white-space:pre;transform:{{ ch.t }};transition:transform .75s cubic-bezier(.2,.8,.2,1) {{ ch.d }};">{{ ch.c }}</span>
+              </sc-for>
+            </div>
+          </sc-for>
+          <div style="width:56px;height:4px;border-radius:2px;background:#FFC425;margin:18px 0 14px;transform-origin:{{ st.origin }};transform:{{ st.markT }};transition:transform .6s ease .35s;"></div>
+          <p style="margin:0;max-width:340px;font-size:16px;font-weight:500;line-height:1.5;color:#F8DCC6;text-wrap:pretty;opacity:{{ st.op }};transform:{{ st.bodyT }};transition:opacity .6s ease .4s, transform .6s ease .4s;">{{ st.body }}</p>
+          <sc-if value="{{ st.cta }}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;width:{{ ctaW }};opacity:{{ st.op }};transition:opacity .6s ease .55s;">
+              <a href="#" style="display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:48px;box-sizing:border-box;padding:14px 22px;border-radius:10px;background:#FFC425;color:#4A080C;font-size:15px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="background:#FFD86B;color:#4A080C;" style-active="background:#F2A100;">Fazer pedido</a>
+              <a href="https://linktr.ee/distribuidoracachinhos" style="display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:48px;box-sizing:border-box;padding:14px 22px;border:1.5px solid rgba(255,242,218,0.5);border-radius:10px;color:#FFF2DA;font-size:15px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="border-color:#FFF2DA;background:rgba(255,242,218,0.08);color:#FFF2DA;">Ver catálogo</a>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div aria-hidden="true" style="position:absolute;left:{{ burgerX }};top:{{ burgerY }};z-index:2;width:0;height:0;transition:left 1.1s cubic-bezier(.65,0,.25,1);">
+      <div style="position:absolute;left:-280px;top:-180px;width:560px;height:360px;border-radius:50%;background:radial-gradient(closest-side, rgba(255,196,37,0.35), transparent);filter:blur(24px);opacity:{{ glowOp }};"></div>
+      <sc-for list="{{ layers }}" as="ly" hint-placeholder-count="9">
+        <div style="position:absolute;left:0;top:0;width:{{ ly.w }};height:{{ ly.h }};z-index:{{ ly.z }};transform:{{ ly.t }};will-change:transform;">
+          <img src="{{ ly.src }}" alt="" draggable="false" style="display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(30,0,2,0.35));user-select:none;">
+        </div>
+      </sc-for>
+    </div>
+
+    <footer style="position:absolute;right:{{ padX }};bottom:24px;z-index:5;display:flex;align-items:center;gap:{{ footGap }};font-size:12px;font-weight:600;letter-spacing:0.14em;color:#E9B9A0;">
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+        <span style="display:flex;align-items:center;gap:6px;color:{{ d.color }};transition:color .3s;"><span style="width:{{ d.w }};height:2px;background:currentColor;transition:width .4s;"></span>{{ d.n }}</span>
+      </sc-for>
+      <span style="margin-left:12px;display:{{ deskDisplay }};white-space:nowrap;">{{ hint }}</span>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;explodeGap&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:72,&quot;min&quot;:40,&quot;max&quot;:120,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;letterStagger&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:35,&quot;min&quot;:0,&quot;max&quot;:120,&quot;step&quot;:5,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;uppercase&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { p: 0, ready: false, vh: 800, vw: 1200 };
+  rootRef = React.createRef();
+  STAGES = [
+    { lines: [['Tudo pro'], ['seu burger.', 1]], body: 'Cachinhos Dourados Foods: distribuidora de insumos para hamburguerias. Pão, carne, queijo, molho e embalagem num pedido só.' },
+    { lines: [['Do pão'], ['ao molho.', 1]], body: 'Os insumos que a sua cozinha usa todo dia, com o mesmo padrão em cada entrega.' },
+    { lines: [['Entrega'], ['até as 22h.', 1]], body: 'Acabou o cheddar no meio do turno? A gente chega antes de você fechar a cozinha.' },
+    { lines: [['Você escolhe'], ['a entrega.', 1]], body: 'Pronta entrega no seu endereço ou retirada no balcão, em Carapicuíba.', side: 'right' },
+    { lines: [['Degustação'], ['gratuita.', 1]], body: 'Novos parceiros provam os produtos antes do primeiro pedido.' },
+    { lines: [['Pediu.'], ['Chegou.'], ['Vendeu.', 1]], body: 'Rua Sérgio Cardoso, 281 · Carapicuíba, SP', cta: true },
+  ];
+  // [id, rótulo, largura em px, proporção largura/altura da imagem, encaixe ao fechar, espaço extra quando aberto, z-index opcional]
+  // encaixe: quanto a camada se aproxima da de cima quando o burger fecha (0 = encostada pela borda, 1 = centro com centro)
+  // o molho fica na frente do pão de cima: ao fechar, cobre a borda cortada do pão e escorre por cima do picles
+  LAYERS = [
+    ['bun-top', 'Pão de cima', 400, 2.492, 0],
+    ['sauce', 'Molho', 410, 5.333, 0.26, 1.5, 25],
+    ['pickles', 'Picles', 380, 4.624, 0.66],
+    ['onion', 'Cebola', 360, 4.324, 0.6],
+    ['bacon', 'Bacon', 390, 3.587, 0.58],
+    ['patty-1', 'Carne + cheddar', 400, 3.320, 0.55],
+    ['patty-2', 'Carne + cheddar', 400, 3.361, 0.58],
+    ['lettuce', 'Alface', 420, 3.419, 0.6],
+    ['bun-bottom', 'Pão de baixo', 390, 2.749, 0.55],
+  ];
+  componentDidMount() {
+    this.onScroll = () => {
+      const el = this.rootRef.current; if (!el) return;
+      const r = el.getBoundingClientRect(); const vh = window.innerHeight; const vw = window.innerWidth;
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+      if (p !== this.state.p || vh !== this.state.vh || vw !== this.state.vw) this.setState({ p, vh, vw });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    this.onScroll();
+    this.t = setTimeout(() => this.setState({ ready: true }), 150);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    clearTimeout(this.t);
+  }
+  split(word, on, base, stagger, upper) {
+    const s = upper ? word.toUpperCase() : word;
+    return [...s].map((c, i) => ({ c, t: on ? 'translateY(0)' : 'translateY(140%)', d: ((base + i) * (on ? stagger : stagger * 0.3)) + 'ms' }));
+  }
+  renderVals() {
+    const { p, ready, vh, vw } = this.state; const m = vw < 720;
+    const stagger = this.props.letterStagger ?? 35;
+    const upper = this.props.uppercase ?? true;
+    const maxGap = this.props.explodeGap ?? 72;
+    const n = this.STAGES.length;
+    const active = ready ? Math.min(n - 1, Math.floor(p * n * 0.999)) : -1;
+    const stages = this.STAGES.map((st, si) => {
+      const on = si === active; let k = 0; const r = st.side === 'right';
+      return {
+        left: !m && r ? 'max(50vw, calc(100vw - 700px))' : '0px',
+        right: m ? '0px' : 'auto',
+        align: m && r ? 'flex-end' : 'flex-start', ta: m && r ? 'right' : 'left', origin: m && r ? 'right' : 'left',
+        size: m ? (st.cta ? 'clamp(42px,13vw,64px)' : 'clamp(40px,12.5vw,66px)') : (st.cta ? 'clamp(48px,6.6vw,112px)' : 'clamp(52px,7.4vw,124px)'),
+        body: st.body, cta: !!st.cta, pe: on ? 'auto' : 'none', vis: on ? 'visible' : 'hidden', visDelay: on ? '0s' : '0.9s',
+        op: on ? 1 : 0, bodyT: on ? 'translateY(0)' : 'translateY(8px)', markT: on ? 'scaleX(1)' : 'scaleX(0)',
+        lines: st.lines.map(([w, acc]) => { const chars = this.split(w, on, k, stagger, upper); k += w.length; return { chars, color: acc ? '#FFC425' : '#FFF2DA' }; }),
+      };
+    });
+    const e = Math.min(1, Math.max(0, (p - 0.08) / 0.7));
+    const ease = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
+    const exploded = Math.min(maxGap, vh * (m ? 0.07 : 0.085));
+    const extra = exploded * (m ? 0.55 : 0.95) * (1 - ease);
+    const sizes = this.LAYERS.map(([, , w, ratio]) => ({ w, h: w / ratio }));
+    let acc = 0;
+    const ys = this.LAYERS.map((ly, i) => {
+      if (i > 0) acc += ((sizes[i - 1].h + sizes[i].h) / 2) * (1 - ly[4]) + extra * (ly[5] ?? 1);
+      return acc;
+    });
+    const top = -sizes[0].h / 2, bottom = ys[ys.length - 1] + sizes[sizes.length - 1].h / 2;
+    const mid = (top + bottom) / 2;
+    // o burger cresce ao fechar, mas nunca passa da altura/largura livre na tela
+    const maxW = Math.max(...sizes.map(s => s.w));
+    const fitH = (vh * (m ? 0.46 : 0.8)) / (bottom - top);
+    const fitW = (vw * (m ? 0.86 : 0.4)) / maxW;
+    const scale = Math.min(0.7 + 0.4 * ease, fitH, fitW);
+    const layers = this.LAYERS.map(([id, label, , , , , zi], i) => {
+      const y = (ys[i] - mid) * scale;
+      const x = Math.sin(i * 1.7) * 10 * (1 - ease);
+      const rot = Math.sin(i * 2.3) * 3 * (1 - ease);
+      return { id, label, src: `assets/camadas/${id}.webp`, w: sizes[i].w + 'px', h: sizes[i].h.toFixed(1) + 'px', z: zi ?? 20 - i, t: `translate(-50%,-50%) translate(${x}px,${y}px) rotate(${rot}deg) scale(${scale})` };
+    });
+    const right = active >= 0 && this.STAGES[active].side === 'right';
+    return {
+      rootRef: this.rootRef, stages, layers,
+      burgerX: m ? '50%' : (right ? '30%' : '64%'),
+      burgerY: m ? '71%' : '54%', textTop: m ? '13vh' : '20vh', padX: m ? '16px' : '40px',
+      deskDisplay: m ? 'none' : 'flex', navDisplay: vw < 1040 ? 'none' : 'flex', brandDisplay: vw < 420 ? 'none' : 'flex', ctaW: m ? '100%' : 'auto', footGap: m ? '8px' : '16px',
+      bgChars: this.split('DOURADOS', ready && active <= 0, 0, 50, true),
+      bgWordOpacity: active <= 0 ? 1 : 0,
+      glowOp: 0.4 + 0.6 * ease,
+      dots: this.STAGES.map((_, i) => ({ n: String(i + 1).padStart(2, '0'), color: i === active ? '#FFC425' : '#B5706A', w: i === active ? '24px' : '8px' })),
+      hint: p < 0.98 ? 'ROLE ↓' : 'BOAS VENDAS',
+    };
+  }
+}
+</script>
+</body>
+</html>
