@@ -1,6 +1,6 @@
 # Prompts para o ChatGPT: camadas do hambúrguer (Cachinhos Dourados)
 
-Imagens provisórias para os 9 quadros do hero de `Cachinhos Dourados.dc.html`.
+Imagens provisórias para os 9 quadros do hero de `index.html`.
 Mais pra frente elas podem ser trocadas por uma animação de verdade.
 
 ## Como fazer no ChatGPT
