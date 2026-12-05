@@ -13,10 +13,82 @@
 <script src="./image-slot.js"></script>
 <style>
 html,body{margin:0;background:#2B0406;color:#FFF2DA;font-family:'Barlow',sans-serif;}
+html{scroll-behavior:smooth}
 a{color:#FFC425;text-decoration:none}
 a:hover{color:#FFD86B}
 a:focus-visible{outline:2px solid #FFC425;outline-offset:3px}
 ::selection{background:#FFC425;color:#4A080C}
+:root{--dc2-gold:#FFC425;--dc2-cream:#FFF2DA;--dc2-dark:#2B0406;}
+.dc2-main{position:relative;z-index:1;}
+.dc2-wrap{width:min(1200px,calc(100% - 48px));margin:0 auto;}
+.dc2-section{padding:clamp(64px,9vw,120px) 0;}
+.dc2-kicker{margin:0 0 14px;color:var(--dc2-gold);font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;}
+.dc2-title{margin:0;font-family:'Anton',sans-serif;font-size:clamp(38px,6.6vw,84px);line-height:.98;letter-spacing:.005em;text-transform:uppercase;color:var(--dc2-cream);}
+.dc2-title span{color:var(--dc2-gold);}
+.dc2-lead{max-width:640px;margin:22px 0 0;font-size:clamp(15px,1.5vw,18px);line-height:1.6;color:#F1CAB2;}
+.dc2-subnav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 24px;background:rgba(43,4,6,.94);backdrop-filter:blur(12px);border-top:1px solid rgba(255,196,37,.22);border-bottom:1px solid rgba(255,196,37,.22);}
+.dc2-subnav a{padding:8px 14px;border-radius:999px;border:1px solid transparent;color:#F8DCC6;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.dc2-subnav a:hover,.dc2-subnav a:focus-visible{color:var(--dc2-dark);background:var(--dc2-gold);border-color:var(--dc2-gold);}
+.dc2-marcas{background:linear-gradient(180deg,#2B0406 0%,#3B0709 100%);}
+.dc2-marquee{margin-top:48px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.dc2-track{display:flex;width:max-content;animation:dc2-marquee 48s linear infinite;}
+.dc2-marquee:hover .dc2-track,.dc2-marquee:focus-within .dc2-track{animation-play-state:paused;}
+.dc2-set{display:flex;flex:none;gap:16px;padding-right:16px;}
+.dc2-logo{display:flex;align-items:center;justify-content:center;width:176px;height:104px;padding:12px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+.dc2-logo img{display:block;width:100%;height:100%;object-fit:contain;}
+@keyframes dc2-marquee{to{transform:translateX(-50%)}}
+.dc2-produtos{background:radial-gradient(80% 60% at 20% 0%,#6E0C11 0%,#2B0406 70%);}
+.dc2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px;}
+.dc2-card{overflow:hidden;border-radius:18px;background:#3A080B;border:1px solid rgba(255,196,37,.18);}
+.dc2-card img{display:block;width:100%;height:210px;object-fit:cover;filter:saturate(.92);}
+.dc2-card-body{padding:20px;}
+.dc2-num{font-family:'Anton',sans-serif;color:var(--dc2-gold);font-size:13px;letter-spacing:.2em;}
+.dc2-card h3{margin:8px 0;font-family:'Anton',sans-serif;font-size:24px;text-transform:uppercase;}
+.dc2-card p{margin:0;color:#E9B9A0;font-size:14px;line-height:1.5;}
+.dc2-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px;}
+.dc2-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box;padding:14px 24px;border-radius:12px;border:1.5px solid var(--dc2-gold);background:var(--dc2-gold);color:#3A080B !important;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;}
+.dc2-btn:hover{background:#FFD86B;border-color:#FFD86B;color:#3A080B !important;}
+.dc2-btn-ghost{background:transparent;color:var(--dc2-cream) !important;border-color:rgba(255,242,218,.5);}
+.dc2-btn-ghost:hover{background:rgba(255,242,218,.08);border-color:var(--dc2-cream);color:var(--dc2-cream) !important;}
+.dc2-abas{background:#2B0406;}
+.dc2-radio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+.dc2-tablist{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;}
+.dc2-tab{cursor:pointer;padding:12px 20px;border-radius:999px;border:1px solid rgba(255,196,37,.35);color:#F8DCC6;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s;}
+.dc2-tab:hover{color:var(--dc2-cream);border-color:var(--dc2-cream);}
+.dc2-panels{margin-top:24px;}
+.dc2-panels .dc2-actions{justify-content:flex-start;}
+.dc2-entrega-foto{margin-top:24px;border-radius:16px;overflow:hidden;max-height:340px;}
+.dc2-entrega-foto img{display:block;width:100%;height:340px;object-fit:cover;}
+.dc2-panel{display:none;}
+#dc2-t0:checked ~ .dc2-tablist label[for="dc2-t0"],#dc2-t1:checked ~ .dc2-tablist label[for="dc2-t1"],#dc2-t2:checked ~ .dc2-tablist label[for="dc2-t2"],#dc2-t3:checked ~ .dc2-tablist label[for="dc2-t3"]{background:var(--dc2-gold);border-color:var(--dc2-gold);color:var(--dc2-dark);}
+#dc2-t0:focus-visible ~ .dc2-tablist label[for="dc2-t0"],#dc2-t1:focus-visible ~ .dc2-tablist label[for="dc2-t1"],#dc2-t2:focus-visible ~ .dc2-tablist label[for="dc2-t2"],#dc2-t3:focus-visible ~ .dc2-tablist label[for="dc2-t3"]{outline:2px solid var(--dc2-gold);outline-offset:3px;}
+#dc2-t0:checked ~ .dc2-panels .dc2-panel-0,#dc2-t1:checked ~ .dc2-panels .dc2-panel-1,#dc2-t2:checked ~ .dc2-panels .dc2-panel-2,#dc2-t3:checked ~ .dc2-panels .dc2-panel-3{display:block;animation:dc2-fade .35s ease;}
+@keyframes dc2-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dc2-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.dc2-feature{padding:24px;border-radius:16px;background:#3B0709;border:1px solid rgba(255,196,37,.16);}
+.dc2-feature .dc2-num{display:block;margin-bottom:10px;}
+.dc2-feature h3{margin:0 0 10px;font-family:'Anton',sans-serif;font-size:22px;text-transform:uppercase;}
+.dc2-feature p{margin:0;color:#E9B9A0;font-size:15px;line-height:1.55;}
+.dc2-faq{max-width:840px;margin:0;padding:0;list-style:none;}
+.dc2-faq details{border-bottom:1px solid rgba(255,196,37,.18);padding:4px 0;}
+.dc2-faq summary{cursor:pointer;padding:18px 0;color:var(--dc2-cream);font-size:17px;font-weight:600;list-style:none;}
+.dc2-faq summary::-webkit-details-marker{display:none;}
+.dc2-faq summary::after{content:'+';float:right;color:var(--dc2-gold);font-size:22px;line-height:1;}
+.dc2-faq details[open] summary::after{content:'−';}
+.dc2-faq p{margin:0 0 18px;color:#E9B9A0;font-size:15px;line-height:1.6;}
+.dc2-contato{background:linear-gradient(180deg,#3B0709,#2B0406);}
+.dc2-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.dc2-info{display:grid;gap:18px;}
+.dc2-info-row{padding-bottom:16px;border-bottom:1px solid rgba(255,196,37,.18);}
+.dc2-info-row span{display:block;margin-bottom:6px;color:var(--dc2-gold);font-size:11px;font-weight:700;letter-spacing:.2em;}
+.dc2-info-row p,.dc2-info-row a{margin:0;color:var(--dc2-cream);font-size:15px;line-height:1.5;}
+.dc2-footer{padding:32px 0;background:#1C0304;border-top:1px solid rgba(255,196,37,.18);}
+.dc2-footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:12px;letter-spacing:.06em;color:#E9B9A0;}
+.dc2-footer img{width:40px;height:40px;border-radius:50%;display:block;}
+.dc2-social{display:flex;flex-wrap:wrap;gap:16px;}
+@media (max-width:800px){.dc2-contact-grid{grid-template-columns:1fr;gap:32px;}}
+@media (max-width:600px){.dc2-wrap{width:calc(100% - 32px);}.dc2-logo{width:140px;height:88px;}.dc2-title{font-size:clamp(34px,10vw,56px);}.dc2-btn{width:100%;}.dc2-card img{height:180px;}}
+@media (prefers-reduced-motion:reduce){.dc2-track{animation:none;}.dc2-set:last-child{display:none;}.dc2-panel{animation:none!important;}}
 </style>
 </helmet>
 <div ref="{{ rootRef }}" style="position:relative;height:700vh;background:radial-gradient(90% 70% at 60% 45%, #9A1016 0%, #5E0A0E 45%, #2B0406 100%);">
@@ -32,15 +104,15 @@ a:focus-visible{outline:2px solid #FFC425;outline-offset:3px}
           </span>
         </a>
         <nav style="display:{{ navDisplay }};gap:24px;font-size:13px;font-weight:600;letter-spacing:0.12em;">
-          <a href="#" style="color:#FFF2DA;" style-hover="color:#FFC425;">PRODUTOS</a>
-          <a href="#" style="color:#FFF2DA;" style-hover="color:#FFC425;">ENTREGA</a>
-          <a href="#" style="color:#FFF2DA;" style-hover="color:#FFC425;">PARCEIROS</a>
-          <a href="#" style="color:#FFF2DA;" style-hover="color:#FFC425;">CONTATO</a>
+          <a href="#produtos" style="color:#FFF2DA;" style-hover="color:#FFC425;">PRODUTOS</a>
+          <a href="#marcas" style="color:#FFF2DA;" style-hover="color:#FFC425;">MARCAS</a>
+          <a href="#diferenciais" style="color:#FFF2DA;" style-hover="color:#FFC425;">DIFERENCIAIS</a>
+          <a href="#contato" style="color:#FFF2DA;" style-hover="color:#FFC425;">CONTATO</a>
         </nav>
       </div>
       <div style="display:flex;gap:8px;">
         <a href="https://linktr.ee/distribuidoracachinhos" style="display:{{ deskDisplay }};align-items:center;padding:10px 16px;border:1.5px solid rgba(255,242,218,0.5);border-radius:10px;color:#FFF2DA;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="border-color:#FFF2DA;background:rgba(255,242,218,0.08);">Ver catálogo</a>
-        <a href="#" style="display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:10px 16px;border-radius:10px;background:#FFC425;color:#4A080C;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="background:#FFD86B;color:#4A080C;" style-active="background:#F2A100;">Fazer pedido</a>
+        <a href="https://api.cqc.onpromedia.com.br/t/4131E998" target="_blank" rel="noopener" style="display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:10px 16px;border-radius:10px;background:#FFC425;color:#4A080C;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="background:#FFD86B;color:#4A080C;" style-active="background:#F2A100;">Fazer pedido</a>
       </div>
     </header>
 
@@ -66,7 +138,7 @@ a:focus-visible{outline:2px solid #FFC425;outline-offset:3px}
           <p style="margin:0;max-width:340px;font-size:16px;font-weight:500;line-height:1.5;color:#F8DCC6;text-wrap:pretty;opacity:{{ st.op }};transform:{{ st.bodyT }};transition:opacity .6s ease .4s, transform .6s ease .4s;">{{ st.body }}</p>
           <sc-if value="{{ st.cta }}">
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;width:{{ ctaW }};opacity:{{ st.op }};transition:opacity .6s ease .55s;">
-              <a href="#" style="display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:48px;box-sizing:border-box;padding:14px 22px;border-radius:10px;background:#FFC425;color:#4A080C;font-size:15px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="background:#FFD86B;color:#4A080C;" style-active="background:#F2A100;">Fazer pedido</a>
+              <a href="https://api.cqc.onpromedia.com.br/t/4131E998" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:48px;box-sizing:border-box;padding:14px 22px;border-radius:10px;background:#FFC425;color:#4A080C;font-size:15px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="background:#FFD86B;color:#4A080C;" style-active="background:#F2A100;">Fazer pedido</a>
               <a href="https://linktr.ee/distribuidoracachinhos" style="display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:48px;box-sizing:border-box;padding:14px 22px;border:1.5px solid rgba(255,242,218,0.5);border-radius:10px;color:#FFF2DA;font-size:15px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;" style-hover="border-color:#FFF2DA;background:rgba(255,242,218,0.08);color:#FFF2DA;">Ver catálogo</a>
             </div>
           </sc-if>
@@ -91,15 +163,166 @@ a:focus-visible{outline:2px solid #FFC425;outline-offset:3px}
     </footer>
   </div>
 </div>
+
+<main class="dc2-main">
+  <nav class="dc2-subnav" aria-label="Seções do site">
+    <a href="#produtos">PRODUTOS</a>
+    <a href="#marcas">MARCAS</a>
+    <a href="#diferenciais">DIFERENCIAIS</a>
+    <a href="#contato">CONTATO</a>
+  </nav>
+
+  <section id="marcas" class="dc2-section dc2-marcas">
+    <div class="dc2-wrap">
+      <p class="dc2-kicker">Parcerias</p>
+      <h2 class="dc2-title">Marcas que o seu cliente <span>já conhece</span></h2>
+      <p class="dc2-lead">As mesmas marcas das grandes redes, a pronta entrega em Carapicuíba e região.</p>
+    </div>
+    <div class="dc2-marquee" aria-label="Marcas parceiras">
+      <div class="dc2-track">
+        <div class="dc2-set">
+          <sc-for list="{{ brands }}" as="b" hint-placeholder-count="12">
+            <div class="dc2-logo"><img src="{{ b.src }}" alt="Marca parceira da Cachinhos Dourados" loading="lazy"></div>
+          </sc-for>
+        </div>
+        <div class="dc2-set" aria-hidden="true">
+          <sc-for list="{{ brands }}" as="b" hint-placeholder-count="12">
+            <div class="dc2-logo"><img src="{{ b.src }}" alt="" loading="lazy"></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="produtos" class="dc2-section dc2-produtos">
+    <div class="dc2-wrap">
+      <p class="dc2-kicker">Linha completa</p>
+      <h2 class="dc2-title">Tudo que sua hamburgueria precisa, <span>em um só pedido</span></h2>
+      <p class="dc2-lead">Blends, pães, queijos, molhos, batatas, embalagens e sobremesas a pronta entrega em Carapicuíba, com envio para toda a Grande São Paulo.</p>
+      <div class="dc2-grid">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="7">
+          <article class="dc2-card">
+            <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy">
+            <div class="dc2-card-body">
+              <span class="dc2-num">{{ p.n }}</span>
+              <h3>{{ p.name }}</h3>
+              <p>{{ p.desc }}</p>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <div class="dc2-actions">
+        <a class="dc2-btn" href="https://api.cqc.onpromedia.com.br/t/4131E998" target="_blank" rel="noopener">Pedir cotação no WhatsApp</a>
+        <a class="dc2-btn dc2-btn-ghost" href="https://cachinhosdistribuidora.com.br/produtos" target="_blank" rel="noopener">Ver catálogo completo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="diferenciais" class="dc2-section dc2-abas">
+    <div class="dc2-wrap">
+      <p class="dc2-kicker">Por que a gente</p>
+      <h2 class="dc2-title">Fornecedor que <span>entende de lanche</span></h2>
+      <p class="dc2-lead">Você cuida de vender lanche. A gente garante que não falte nada para isso.</p>
+      <div class="dc2-tabs">
+        <input class="dc2-radio" type="radio" name="dc2-tab" id="dc2-t0">
+        <input class="dc2-radio" type="radio" name="dc2-tab" id="dc2-t1">
+        <input class="dc2-radio" type="radio" name="dc2-tab" id="dc2-t2">
+        <input class="dc2-radio" type="radio" name="dc2-tab" id="dc2-t3">
+        <div class="dc2-tablist" aria-label="Informações">
+          <label class="dc2-tab" for="dc2-t0">Diferenciais</label>
+          <label class="dc2-tab" for="dc2-t1">Entrega</label>
+          <label class="dc2-tab" for="dc2-t2">Degustação</label>
+          <label class="dc2-tab" for="dc2-t3">Dúvidas</label>
+        </div>
+        <div class="dc2-panels">
+          <div class="dc2-panel dc2-panel-0">
+            <div class="dc2-features">
+              <div class="dc2-feature"><span class="dc2-num">01</span><h3>Aberto até as 20h</h3><p>De segunda a sábado, das 9h às 20h. Dá para repor no meio do movimento.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">02</span><h3>Aberto aos domingos</h3><p>Das 10h às 16h, com entrega e retirada. Seu fim de semana não para.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">03</span><h3>Atendimento rápido</h3><p>Gente que entende de lanche respondendo no WhatsApp.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">04</span><h3>Pronta entrega</h3><p>Estoque de tudo que vai no lanche, do pão à embalagem.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">05</span><h3>Degustação grátis</h3><p>Prove os produtos na distribuidora antes de fechar o pedido.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">06</span><h3>+120 lanchonetes</h3><p>Hamburguerias da Grande São Paulo que já compram com a gente.</p></div>
+            </div>
+            <div class="dc2-actions"><a class="dc2-btn" href="https://api.cqc.onpromedia.com.br/t/4131E998" target="_blank" rel="noopener">Pedir cotação agora</a></div>
+          </div>
+          <div class="dc2-panel dc2-panel-1">
+            <div class="dc2-features">
+              <div class="dc2-feature"><span class="dc2-num">01</span><h3>Entrega full</h3><p>Pediu, separamos e saiu. Seus insumos chegam no mesmo dia.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">02</span><h3>Programada grátis</h3><p>Escolha dia e horário fixos na semana e receba sem pagar frete.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">03</span><h3>Pedidos até as 20h</h3><p>Segunda a sábado até as 20h e aos domingos até as 16h.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">04</span><h3>Toda a Grande SP</h3><p>Carapicuíba, Osasco, Barueri, Jandira, Itapevi, Cotia e capital.</p></div>
+            </div>
+            <div class="dc2-entrega-foto"><img src="assets/fotos/entrega-real.jpg" alt="Entregador da Cachinhos Dourados carregando bandejas de pães" loading="lazy"></div>
+            <div class="dc2-actions"><a class="dc2-btn" href="https://api.cqc.onpromedia.com.br/t/4131E998" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div>
+          </div>
+          <div class="dc2-panel dc2-panel-2">
+            <div class="dc2-features">
+              <div class="dc2-feature"><span class="dc2-num">01</span><h3>Prove antes de comprar</h3><p>Agende uma degustação grátis na distribuidora e teste blends, pães, queijos e molhos antes de fechar o pedido.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">02</span><h3>Sem compromisso</h3><p>Você conhece o estoque, prova os produtos e decide com calma.</p></div>
+              <div class="dc2-feature"><span class="dc2-num">03</span><h3>Venha nos ver</h3><p>R. Sérgio Cardoso, 281, em Carapicuíba, a poucos minutos de Osasco e Barueri.</p></div>
+            </div>
+            <div class="dc2-actions"><a class="dc2-btn" href="https://api.cqc.onpromedia.com.br/t/4131E998" target="_blank" rel="noopener">Agendar degustação grátis</a></div>
+          </div>
+          <div class="dc2-panel dc2-panel-3">
+            <ul class="dc2-faq">
+              <li><details><summary>A Cachinhos Dourados vende para pessoa física?</summary><p>Atendemos principalmente hamburguerias, lanchonetes e food service. Fale com a gente para avaliar o seu caso.</p></details></li>
+              <li><details><summary>Qual o pedido mínimo?</summary><p>O mínimo varia por produto e região. Chame no WhatsApp e receba as condições para o seu volume.</p></details></li>
+              <li><details><summary>Quais regiões vocês atendem?</summary><p>Carapicuíba, Osasco, Barueri, Jandira, Itapevi, Cotia e toda a Grande São Paulo.</p></details></li>
+              <li><details><summary>Quais são os horários de funcionamento?</summary><p>Segunda a sábado, das 9h às 20h. Domingos, das 10h às 16h.</p></details></li>
+              <li><details><summary>Como funciona a degustação gratuita?</summary><p>Agende uma visita na distribuidora e prove blends, pães, queijos e molhos antes de fechar o pedido. Sem compromisso.</p></details></li>
+              <li><details><summary>Como solicito o catálogo com preços?</summary><p>Mande sua lista no WhatsApp e receba o catálogo com preço de distribuidora.</p></details></li>
+            </ul>
+            <div class="dc2-actions"><a class="dc2-btn dc2-btn-ghost" href="https://cachinhosdistribuidora.com.br/faq" target="_blank" rel="noopener">Ver todas as perguntas</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="dc2-section dc2-contato">
+    <div class="dc2-wrap dc2-contact-grid">
+      <div>
+        <p class="dc2-kicker">Venha nos ver</p>
+        <h2 class="dc2-title">Pediu. <span>Chegou. Vendeu.</span></h2>
+        <p class="dc2-lead">Estamos na R. Sérgio Cardoso, 281, em Carapicuíba, a poucos minutos de Osasco e Barueri. Passe para ver o estoque, provar os produtos e sair com o pedido na mão.</p>
+        <div class="dc2-actions" style="justify-content:flex-start;">
+          <a class="dc2-btn" href="https://api.cqc.onpromedia.com.br/t/4131E998" target="_blank" rel="noopener">Falar com um vendedor</a>
+        </div>
+      </div>
+      <div class="dc2-info">
+        <div class="dc2-info-row"><span>WHATSAPP</span><a href="https://api.cqc.onpromedia.com.br/t/4131E998" target="_blank" rel="noopener">(11) 95021-0478</a></div>
+        <div class="dc2-info-row"><span>TELEFONE</span><a href="tel:+551141466333">(11) 4146-6333</a></div>
+        <div class="dc2-info-row"><span>E-MAIL</span><a href="mailto:contatos@cachinhosdourados.com.br">contatos@cachinhosdourados.com.br</a></div>
+        <div class="dc2-info-row"><span>HORÁRIO</span><p>Segunda a sábado, 9h às 20h · Domingos, 10h às 16h</p></div>
+        <div class="dc2-info-row"><span>ENDEREÇO</span><p>R. Sérgio Cardoso, 281 — Parque Santa Teresa, Carapicuíba - SP, 06341-315</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="dc2-footer">
+    <div class="dc2-wrap dc2-footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="assets/logo-cachinhos.png" alt="Cachinhos Dourados Distribuidora">
+        <span>© 2026 Cachinhos Dourados Distribuidora · Todos os direitos reservados</span>
+      </div>
+      <div class="dc2-social">
+        <a href="https://www.instagram.com/cachinhosdistribuidora/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/cachinhosdistribuidora/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://api.cqc.onpromedia.com.br/t/4131E998" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+</main>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;explodeGap&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:72,&quot;min&quot;:40,&quot;max&quot;:120,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;letterStagger&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:35,&quot;min&quot;:0,&quot;max&quot;:120,&quot;step&quot;:5,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;uppercase&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
   state = { p: 0, ready: false, vh: 800, vw: 1200 };
   rootRef = React.createRef();
   STAGES = [
-    { lines: [['Tudo pro'], ['seu burger.', 1]], body: 'Cachinhos Dourados Foods: distribuidora de insumos para hamburguerias. Pão, carne, queijo, molho e embalagem num pedido só.' },
+    { lines: [['Tudo pro'], ['seu burger.', 1]], body: 'Cachinhos Dourados Distribuidora: insumos para hamburguerias. Pão, carne, queijo, molho e embalagem num pedido só.' },
     { lines: [['Do pão'], ['ao molho.', 1]], body: 'Os insumos que a sua cozinha usa todo dia, com o mesmo padrão em cada entrega.' },
-    { lines: [['Entrega'], ['até as 22h.', 1]], body: 'Acabou o cheddar no meio do turno? A gente chega antes de você fechar a cozinha.' },
+    { lines: [['Entrega'], ['no mesmo dia.', 1]], body: 'Acabou o cheddar no meio do turno? A gente separa e entrega no mesmo dia.' },
     { lines: [['Você escolhe'], ['a entrega.', 1]], body: 'Pronta entrega no seu endereço ou retirada no balcão, em Carapicuíba.', side: 'right' },
     { lines: [['Degustação'], ['gratuita.', 1]], body: 'Novos parceiros provam os produtos antes do primeiro pedido.' },
     { lines: [['Pediu.'], ['Chegou.'], ['Vendeu.', 1]], body: 'Rua Sérgio Cardoso, 281 · Carapicuíba, SP', cta: true },
@@ -117,6 +340,16 @@ class Component extends DCLogic {
     ['patty-2', 'Carne + cheddar', 400, 3.361, 0.58],
     ['lettuce', 'Alface', 420, 3.419, 0.6],
     ['bun-bottom', 'Pão de baixo', 390, 2.749, 0.55],
+  ];
+  BRANDS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(n => ({ src: `assets/marcas/logo${n}.png` }));
+  PRODUCTS = [
+    { n: '01', name: 'Blends e hambúrgueres', desc: 'Angus, costela, picanha, tradicional e frango empanado nas gramaturas que mais vendem.', img: 'assets/fotos/hamburguer-angus-gourmet-brasa-200g.jpg' },
+    { n: '02', name: 'Pães', desc: 'Brioche, australiano, gergelim, coloridos e hot dog das marcas Red Bread, Valepan e Muzipan.', img: 'assets/fotos/pao-brioche-red-bread.jpg' },
+    { n: '03', name: 'Queijos', desc: 'Cheddar e mussarela fatiados, além de empanados de queijo com o ponto de derretimento certo.', img: 'assets/fotos/queijo-cheddar-fatiado-schreiber.jpg' },
+    { n: '04', name: 'Molhos e temperos', desc: 'Maioneses do Careca, ketchup, picles e cebola caramelizada para padronizar o sabor.', img: 'assets/fotos/maionese-careca-american-burger-350g.jpg' },
+    { n: '05', name: 'Batatas e congelados', desc: 'Batata pré-frita, anéis de cebola e congelados de fritadeira com rendimento garantido.', img: 'assets/fotos/batata-congelada-bem-brasil.jpg' },
+    { n: '06', name: 'Embalagens', desc: 'Caixas kraft e premium, papel, guardanapos e embalagens para o pedido chegar inteiro e bonito.', img: 'assets/fotos/embalagens-personalizadas-black.jpg' },
+    { n: '07', name: 'Sobremesas', desc: 'Açaí, sorvete e base para milkshake prontos para servir, com ótima margem.', img: 'assets/fotos/acai-maori-cx-5-litros.jpg' },
   ];
   componentDidMount() {
     this.onScroll = () => {
@@ -184,6 +417,7 @@ class Component extends DCLogic {
     const right = active >= 0 && this.STAGES[active].side === 'right';
     return {
       rootRef: this.rootRef, stages, layers,
+      brands: this.BRANDS, products: this.PRODUCTS,
       burgerX: m ? '50%' : (right ? '30%' : '64%'),
       burgerY: m ? '71%' : '54%', textTop: m ? '13vh' : '20vh', padX: m ? '16px' : '40px',
       deskDisplay: m ? 'none' : 'flex', navDisplay: vw < 1040 ? 'none' : 'flex', brandDisplay: vw < 420 ? 'none' : 'flex', ctaW: m ? '100%' : 'auto', footGap: m ? '8px' : '16px',
@@ -195,6 +429,27 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+(function () {
+  // O runtime DC monta a página depois do DOMContentLoaded.
+  // Marca a primeira aba como ativa e mantém o estado ao trocar de aba.
+  function activateFirstTab() {
+    var first = document.getElementById('dc2-t0');
+    if (first && !first.checked) first.checked = true;
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(activateFirstTab, 250); });
+  } else {
+    setTimeout(activateFirstTab, 250);
+  }
+  document.addEventListener('click', function (e) {
+    var label = e.target.closest && e.target.closest('.dc2-tab');
+    if (!label) return;
+    var input = document.getElementById(label.getAttribute('for'));
+    if (input) input.checked = true;
+  });
+})();
 </script>
 </body>
 </html>
